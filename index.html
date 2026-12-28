@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohamed Talaat — IT Manager | Head of IT</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- شريط تقدم القراءة -->
+  <div id="progress-container"><div id="progress-bar"></div></div>
+
+  <!-- الأزرار العائمة -->
+  <div class="floating-controls">
+    <button id="lang-toggle" title="Switch Language / تغيير اللغة">🌐 EN</button>
+    <button id="theme-toggle" title="Dark / Light Mode">🌙</button>
+    <button id="download-pdf" title="Download PDF">⬇️ PDF</button>
+  </div>
+
+  <!-- خلفية متحركة -->
+  <div class="bg-shapes">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+
+    <!-- الهيدر -->
+    <header class="hero glass">
+      <div class="avatar-wrapper">
+        <!-- ✅ تم تعديل السطر ده لصورة حضرتك المرفوعة على GitHub -->
+        <!-- لو الصورة بصيغة png غيّر profile.jpg إلى profile.png -->
+        <img id="profile-img"
+             src="profile.jpg"
+             alt="Mohamed Talaat"
+             onerror="this.src='https://ui-avatars.com/api/?name=Mohamed+Talaat&size=220&background=6d28d9&color=fff&bold=true'">
+        <span class="verified-badge" title="Verified IT Leader">✔</span>
+      </div>
+      <h1 data-i18n="name">محمد طلعت محمد أحمد</h1>
+      <p class="title gradient-text" data-i18n="jobTitle">IT Manager | Head of Information Technology</p>
+      <p class="location">📍 <span data-i18n="location">القاهرة، مصر</span> · 📞 +20 114 181 9761</p>
+
+      <div class="contact-links">
+        <a href="mailto:Mohamedtalaat89@icloud.com" class="btn btn-mail">📧 <span data-i18n="emailBtn">إيميل</span></a>
+        <a href="https://www.linkedin.com/in/mohamed-talaat-mohamed" target="_blank" class="btn btn-linkedin">💼 LinkedIn</a>
+        <a href="https://github.com/Mohamed-Talaat-Mohamed" target="_blank" class="btn btn-github">🐙 GitHub</a>
+        <a href="#contact" class="btn btn-primary">✉️ <span data-i18n="contactBtn">تواصل معي</span></a>
+      </div>
+    </header>
+
+    <!-- نبذة -->
+    <section class="section glass">
+      <h2 data-i18n="summaryTitle">نبذة مهنية</h2>
+      <p class="bio" data-i18n="summaryText">
+        قائد تقنية معلومات بخبرة +10 سنوات في توجيه استراتيجية التقنية والبنية التحتية والأمن السيبراني وعمليات IT عبر قطاعات النفط والغاز، والأغذية والمشروبات، والاتصالات. سجل مثبت في بناء حوكمة IT وإدارة المخاطر، وإدارة الميزانيات بنسبة التزام +85%، وقيادة فرق IT متعددة التخصصات.
+      </p>
+      <p class="target">
+        <strong data-i18n="targetLabel">الهدف الوظيفي:</strong>
+        <span data-i18n="targetText">IT Manager / Head of IT — قيادة عمليات تقنية موثوقة وآمنة ومتوافقة مع الأعمال.</span>
+      </p>
+    </section>
+
+    <!-- الكفاءات -->
+    <section class="section glass">
+      <h2 data-i18n="compTitle">الكفاءات الأساسية</h2>
+      <div class="competencies">
+        <span>IT Strategy & Governance</span>
+        <span>Cybersecurity & Risk Management</span>
+        <span>IT Budgeting & Cost Optimization</span>
+        <span>Infrastructure & Network Management</span>
+        <span>Cloud Solutions & Migration</span>
+        <span>Virtualization (Hyper-V, VMware)</span>
+        <span>Vendor & SLA Management</span>
+        <span>Disaster Recovery & Business Continuity</span>
+        <span>Project Planning & Delivery</span>
+        <span>ERP Systems (SAP, Microsoft Dynamics)</span>
+        <span>Team Leadership & Development</span>
+        <span>Digital Transformation</span>
+      </div>
+    </section>
+
+    <!-- المهارات -->
+    <section class="section glass">
+      <h2 data-i18n="skillsTitle">المهارات التقنية</h2>
+      <div class="skills">
+        <div class="skill">
+          <div class="skill-header"><span>IT Strategy & Governance</span><span>95%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="95"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-header"><span>Cybersecurity & Risk</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="90"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-header"><span>Networking (CCNA, VPN, SDN)</span><span>90%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="90"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-header"><span>Cloud & Virtualization</span><span>85%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="85"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-header"><span>ERP (SAP, Microsoft Dynamics)</span><span>80%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="80"></div></div>
+        </div>
+        <div class="skill">
+          <div class="skill-header"><span>Programming (Python, SQL, JS, C++)</span><span>75%</span></div>
+          <div class="progress"><div class="progress-bar" data-width="75"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الخبرات -->
+    <section class="section glass">
+      <h2 data-i18n="expTitle">الخبرات العملية</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="date">01/2020 — <span data-i18n="present">الحاضر</span></span>
+            <h3>Head of Information Technology — RZ Holding</h3>
+            <p class="company" data-i18n="rzDesc">النفط والغاز / الأغذية والمشروبات | مصر والسعودية</p>
+            <ul>
+              <li data-i18n="rz1">إنشاء وتنفيذ استراتيجية IT المؤسسية وإطار الحوكمة وبرنامج إدارة المخاطر.</li>
+              <li data-i18n="rz2">قيادة مبادرات الأمن السيبراني وتطوير السياسات وتقييم المخاطر وإدارة الثغرات.</li>
+              <li data-i18n="rz3">تحسين الميزانية السنوية لـ IT بنسبة التزام ≥ 85%.</li>
+              <li data-i18n="rz4">إدارة الموردين والأصول والتفاوض على SLA وعقود التراخيص.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="date">01/2015 — <span data-i18n="present">الحاضر</span></span>
+            <h3>IT Manager — Network & Security — ESC</h3>
+            <p class="company" data-i18n="escDesc">الشركة المصرية السعودية | عن بُعد</p>
+            <ul>
+              <li data-i18n="esc1">تصميم ونشر وصيانة بنية LAN/WAN بنسبة توفر 99.9%.</li>
+              <li data-i18n="esc2">تعزيز أمن الشبكة عبر الجدر النارية وVPN وأنظمة كشف التسلل.</li>
+              <li data-i18n="esc3">مراقبة الأداء وتحسينه وإدارة جميع أصول IT.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="date">01/2012 — 01/2015</span>
+            <h3>IT System Administrator — OPPO Egypt</h3>
+            <p class="company" data-i18n="oppoDesc">مصر والصين</p>
+            <ul>
+              <li data-i18n="oppo1">إعداد ودعم LAN/WAN وتكوين وصيانة أجهزة وبرمجيات الشبكة.</li>
+              <li data-i18n="oppo2">دعم التواجد العالمي لـ OPPO في الصين والمغرب والجزائر وتايلاند وماليزيا وسنغافورة والإمارات ومصر.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المشاريع -->
+    <section class="section glass">
+      <h2 data-i18n="projectsTitle">المشاريع البارزة</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">🔐</div>
+          <h3 data-i18n="proj1Title">حوكمة IT وإدارة المخاطر</h3>
+          <p data-i18n="proj1Desc">بناء إطار حوكمة كامل وبرنامج مخاطر من الصفر في RZ Holding وربط الإنفاق بالنتائج.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <h3 data-i18n="proj2Title">بنية شبكة بتوفر 99.9%</h3>
+          <p data-i18n="proj2Desc">تصميم LAN/WAN مع جدر نارية وVPN وكشف تسلل لشركة ESC.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏦</div>
+          <h3 data-i18n="proj3Title">نظام D.B.S البنكي الآمن</h3>
+          <p data-i18n="proj3Desc">مشروع تخرج بقاعدة بيانات بنكية آمنة بالكامل — تقدير ممتاز.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="section glass">
+      <h2 data-i18n="galleryTitle">معرض الأعمال والبنية التحتية</h2>
+      <div class="gallery">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&auto=format&fit=crop&q=60" alt="Data Center"><span>Data Center</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&auto=format&fit=crop&q=60" alt="Network"><span>Network Infrastructure</span></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=60" alt="Security"><span>Cybersecurity Ops</span></div>
+      </div>
+    </section>
+
+    <!-- آراء وتوصيات -->
+    <section class="section glass">
+      <h2 data-i18n="testimonialsTitle">آراء وتوصيات</h2>
+      <div class="testimonials">
+        <blockquote class="testimonial">
+          <p data-i18n="test1">"قاد محمد تحولاً كاملاً في البنية التحتية والأمن السيبراني، ورفع كفاءة التشغيل بشكل ملحوظ."</p>
+          <cite>— CTO, RZ Holding</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p data-i18n="test2">"دقة عالية في الالتزام بالميزانية وتنفيذ المشاريع في الوقت المحدد."</p>
+          <cite>— Operations Director, ESC</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- الشهادات + بادجات Cisco -->
+    <section class="section glass">
+      <h2 data-i18n="certsTitle">الشهادات وروابط التوثيق</h2>
+
+      <div class="certs-summary">
+        <span>Microsoft: MCSA, MCSE, Azure</span>
+        <span>CCNA (Routing & Switching)</span>
+        <span>Fortinet · Sophos</span>
+        <span>Ethical Hacker</span>
+      </div>
+
+      <h3 class="sub-heading">Cisco Networking Academy — 17 Badges</h3>
+      <div class="cisco-badges">
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_1" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">CCNA: Introduction to Networks</div>
+          <div class="badge-id">ID: 29599228-d1e0-45a7-a694-bca72c629dd3</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_2" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Networking Basics</div>
+          <div class="badge-id">ID: aa87be10-a6e4-4e66-80f5-4e8910159803</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_3" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">Operating Systems Basics</div>
+          <div class="badge-id">ID: a4424eec-447f-4b86-a28a-479e35883b6d</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_4" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">Introduction to Packet Tracer</div>
+          <div class="badge-id">ID: 676c012b-edf5-4042-82ff-9b78f0f7e6e3</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_5" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Introduction to Modern AI</div>
+          <div class="badge-id">ID: f81e9179-ec34-42db-8f7a-f1fa09710d82</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_6" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Greenhouse Gas Accounting for IT</div>
+          <div class="badge-id">ID: f815556e-1afc-497a-b7b1-9fc73b7cf553</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_7" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">Create Digital Content & Collaborate</div>
+          <div class="badge-id">ID: f3bf27fd-dc4a-4f77-9050-8af3ea45d7d0</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_8" target="_blank" class="badge-card">
+          <div class="badge-top purple">Verified</div>
+          <div class="badge-title">Creating Compelling Reports</div>
+          <div class="badge-id">ID: 3366cd70-d89a-4463-a1c7-fc12715bb50c</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_9" target="_blank" class="badge-card">
+          <div class="badge-top purple">Verified</div>
+          <div class="badge-title">Managing a Business Venture</div>
+          <div class="badge-id">ID: 3fa7932c-88bf-4718-a675-742c8b96c833</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_10" target="_blank" class="badge-card">
+          <div class="badge-top purple">Verified</div>
+          <div class="badge-title">Digital Awareness</div>
+          <div class="badge-id">ID: 9623811d-599b-4db9-bfdb-c50799cb5dcf</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_11" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Ethical Hacker</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_12" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">JavaScript Essentials 1</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_13" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Prompt Like an Engineer</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_14" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Find Insights with AI</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_15" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Learn with AI</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_16" target="_blank" class="badge-card">
+          <div class="badge-top blue">Verified</div>
+          <div class="badge-title">IT Customer Support Basics</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+        <a href="https://www.credly.com/badges/YOUR_BADGE_17" target="_blank" class="badge-card">
+          <div class="badge-top green">Verified</div>
+          <div class="badge-title">Network Technician Career Path</div>
+          <div class="badge-id">Verify via QR / Credly</div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- التعليم -->
+    <section class="section glass">
+      <h2 data-i18n="eduTitle">التعليم</h2>
+      <p><strong data-i18n="eduDegree">بكالوريوس التجارة وإدارة الأعمال</strong> — <span data-i18n="eduUni">جامعة حلوان، مصر</span></p>
+      <p class="muted" data-i18n="eduProj">مشروع التخرج: D.B.S (Database System) — نظام قاعدة بيانات بنكية آمن. التقدير: ممتاز.</p>
+    </section>
+
+    <!-- إحصائيات GitHub -->
+    <section class="section glass">
+      <h2 data-i18n="ghTitle">إحصائيات GitHub</h2>
+      <div class="github-stats">
+        <img src="https://github-readme-stats.vercel.app/api?username=Mohamed-Talaat-Mohamed&show_icons=true&theme=radical" alt="GitHub Stats" />
+        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Mohamed-Talaat-Mohamed&layout=compact&theme=radical" alt="Top Languages" />
+      </div>
+    </section>
+
+    <!-- نموذج التواصل -->
+    <section class="section glass" id="contact">
+      <h2 data-i18n="contactTitle">تواصل معي</h2>
+      <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label data-i18n="formName">الاسم</label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="formEmail">البريد الإلكتروني</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="formMsg">الرسالة</label>
+          <textarea name="message" rows="5" required></textarea>
+        </div>
+        <input type="text" name="_gotcha" style="display:none">
+        <button type="submit" class="btn btn-primary" data-i18n="formSend">إرسال</button>
+      </form>
+      <p id="form-status"></p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
