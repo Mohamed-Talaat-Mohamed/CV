@@ -7,6 +7,70 @@
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ✅ حماية إضافية لضمان تصغير البادجات حتى لو الكاش قديم -->
+  <style>
+    .cisco-badges {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+      gap: 10px !important;
+    }
+    .badge-card {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 10px 14px !important;
+      border-radius: 14px !important;
+      text-decoration: none !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--border) !important;
+      min-height: 64px !important;
+      max-height: 76px !important;
+      overflow: hidden !important;
+    }
+    .badge-card img,
+    .badge-img {
+      display: none !important; /* إخفاء صور البادجات الضخمة نهائياً */
+    }
+    .badge-card::before {
+      content: "✔";
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      background: linear-gradient(135deg, #059669, #06b6d4);
+      box-shadow: 0 4px 10px rgba(6, 182, 212, .25);
+    }
+    .badge-info {
+      display: flex !important;
+      flex-direction: column !important;
+      min-width: 0 !important;
+      flex: 1 !important;
+    }
+    .badge-top {
+      font-size: 9px !important;
+      padding: 2px 7px !important;
+      border-radius: 99px !important;
+      width: fit-content !important;
+      margin-bottom: 3px !important;
+      font-weight: 700 !important;
+      color: #fff !important;
+    }
+    .badge-title {
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      line-height: 1.35 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+  </style>
 </head>
 <body>
 
@@ -237,7 +301,6 @@
       <div class="cisco-badges">
 
         <a href="https://www.credly.com/badges/6d6bfcfd-2913-4156-ac7d-c4b4effaba71" target="_blank" class="badge-card">
-          <img class="badge-img" src="ccna-introduction-to-networks.png" alt="CCNA" onerror="this.src='https://images.credly.com/size/110x110/images/0d9c3f12-4c4b-4d8e-a3f7-9b6c6b5e2f1a/image.png'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">CCNA: Introduction to Networks</div>
@@ -245,7 +308,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/93233225-1ac7-456e-b235-7c7efbb5a941" target="_blank" class="badge-card">
-          <img class="badge-img" src="create-digital-content-communicate-and-collaborate-.png" alt="Digital Content" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">Create Digital Content & Collaborate</div>
@@ -253,7 +315,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/217685c9-5e4c-467a-9e34-c229696799b7" target="_blank" class="badge-card">
-          <img class="badge-img" src="creating-compelling-reports.png" alt="Reports" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top purple">Verified</span>
             <div class="badge-title">Creating Compelling Reports</div>
@@ -261,7 +322,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/f77efec2-c8b9-4ea7-88b6-75a3633246e4" target="_blank" class="badge-card">
-          <img class="badge-img" src="digital-awareness.png" alt="Digital Awareness" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top purple">Verified</span>
             <div class="badge-title">Digital Awareness</div>
@@ -269,7 +329,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/a1be7202-f68a-44d5-8787-7876f68dae96" target="_blank" class="badge-card">
-          <img class="badge-img" src="find-insights-with-ai.png" alt="Insights AI" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Find Insights with AI</div>
@@ -277,7 +336,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/a50b1a9e-ec94-4373-9e70-c8c873f76d5d" target="_blank" class="badge-card">
-          <img class="badge-img" src="introduction-to-greenhouse-gas-accounting-for-it.png" alt="GHG" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Greenhouse Gas Accounting for IT</div>
@@ -285,7 +343,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/bcc9170b-a745-476e-9ba3-7a974b913d6b" target="_blank" class="badge-card">
-          <img class="badge-img" src="introduction-to-modern-ai.png" alt="Modern AI" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Introduction to Modern AI</div>
@@ -293,7 +350,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/bc65faf8-c576-46d2-8353-281b973c5d42" target="_blank" class="badge-card">
-          <img class="badge-img" src="it-customer-support-basics.png" alt="Support" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">IT Customer Support Basics</div>
@@ -301,7 +357,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/cec4b54c-b865-473a-9a6d-d7a751f68af5" target="_blank" class="badge-card">
-          <img class="badge-img" src="javascript-essentials-1.png" alt="JS" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">JavaScript Essentials 1</div>
@@ -309,7 +364,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/01f7217c-a5e8-4e3b-9e02-f6dbb1ea36e6" target="_blank" class="badge-card">
-          <img class="badge-img" src="learn-with-ai.png" alt="Learn AI" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Learn with AI</div>
@@ -317,7 +371,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/48023f8d-5959-4b92-b381-2f595729343f" target="_blank" class="badge-card">
-          <img class="badge-img" src="managing-a-business-venture.png" alt="Business" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top purple">Verified</span>
             <div class="badge-title">Managing a Business Venture</div>
@@ -325,7 +378,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/f33ae757-cc4d-4e3b-9fd7-66e235500d81" target="_blank" class="badge-card">
-          <img class="badge-img" src="network-technician-career-path.png" alt="Career" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Network Technician Career Path</div>
@@ -333,7 +385,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/3fc501f1-9f37-447c-8ee0-b59e6515b6e0" target="_blank" class="badge-card">
-          <img class="badge-img" src="operating-systems-basics.png" alt="OS" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">Operating Systems Basics</div>
@@ -341,7 +392,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/0101acd9-42d9-401d-b7d5-6d1736731f66" target="_blank" class="badge-card">
-          <img class="badge-img" src="prompt-like-an-engineer.png" alt="Prompt" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Prompt Like an Engineer</div>
@@ -349,7 +399,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/f5734ee0-fb67-4b20-80f1-70ea7a8bee55" target="_blank" class="badge-card">
-          <img class="badge-img" src="ethical-hacker.png" alt="Hacker" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Ethical Hacker</div>
@@ -357,7 +406,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/cfe2bbde-8b9b-4773-8441-37f1c38e8e48" target="_blank" class="badge-card">
-          <img class="badge-img" src="networking-basics.png" alt="Networking" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top green">Verified</span>
             <div class="badge-title">Networking Basics</div>
@@ -365,7 +413,6 @@
         </a>
 
         <a href="https://www.credly.com/badges/" target="_blank" class="badge-card">
-          <img class="badge-img" src="Intro2PT.png" alt="Packet Tracer" onerror="this.style.display='none'">
           <div class="badge-info">
             <span class="badge-top blue">Verified</span>
             <div class="badge-title">Introduction to Packet Tracer</div>
