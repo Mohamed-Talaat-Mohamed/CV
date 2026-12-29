@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,22 +31,21 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Space Grotesk', 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
       overflow-x: hidden;
       transition: background .3s, color .3s;
     }
-    .en, [dir="ltr"] body { font-family: 'Space Grotesk', 'Cairo', sans-serif; }
+    [dir="rtl"] body { font-family: 'Cairo', 'Space Grotesk', sans-serif; }
 
-    /* شريط تقدم القراءة */
     #progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 4px; z-index: 1000; }
     #progress-bar { height: 100%; width: 0; background: var(--accent); }
 
-    /* ✅ الأزرار العائمة في الأعلى */
+    /* الأزرار العائمة فوق */
     .floating-controls {
-      position: fixed; top: 1rem; left: 1rem; z-index: 999;
+      position: fixed; top: 1rem; left: 1rem; z-index: 9999;
       display: flex; gap: .5rem;
     }
     [dir="rtl"] .floating-controls { left: auto; right: 1rem; }
@@ -56,23 +55,21 @@
       padding: .55rem 1rem; border-radius: 999px; cursor: pointer;
       text-decoration: none; transition: all .2s;
       box-shadow: 0 4px 12px rgba(0,0,0,.25);
+      pointer-events: auto;
     }
     .floating-controls button:hover, .btn:hover {
       border-color: var(--accent); color: var(--accent); transform: translateY(-2px);
     }
-    .btn-primary {
-      background: var(--accent); border-color: var(--accent); color: #fff;
-    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover { background: #fff; color: var(--bg); }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
 
-    /* الشريط النصي المتحرك */
+    /* الشريط المتحرك */
     .marquee-wrap {
       overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
       background: var(--bg-2); padding: .8rem 0; white-space: nowrap;
-      display: flex; user-select: none;
-      margin-top: 4rem; /* مساحة للأزرار فوق */
+      display: flex; user-select: none; margin-top: 4.2rem;
     }
     .marquee {
       display: inline-flex; gap: 2.5rem; align-items: center;
@@ -89,14 +86,12 @@
 
     /* الهيدر */
     .hero {
-      position: relative; padding: 4.5rem 1.5rem 4rem;
+      position: relative; padding: 4rem 1.5rem;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at 80% 20%, rgba(255,59,48,.12), transparent 45%),
                   radial-gradient(circle at 15% 80%, rgba(255,138,0,.08), transparent 40%);
     }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: center;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2.5rem; align-items: center; }
     .tag {
       display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em;
       text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
@@ -105,10 +100,7 @@
       font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.08; font-weight: 900;
       letter-spacing: -.02em; margin-bottom: 1.2rem;
     }
-    .hero .title {
-      font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--muted); font-weight: 600;
-      margin-bottom: 1.5rem;
-    }
+    .hero .title { font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--muted); font-weight: 600; margin-bottom: 1.5rem; }
     .hero-bio { color: var(--muted); max-width: 560px; margin-bottom: 2rem; font-size: .98rem; }
     .contact-links { display: flex; flex-wrap: wrap; gap: .7rem; }
     .hero-profile { position: relative; justify-self: center; }
@@ -116,10 +108,7 @@
       position: relative; width: 220px; height: 220px; border-radius: 30px;
       overflow: hidden; border: 2px solid var(--border); box-shadow: 0 25px 50px -20px rgba(0,0,0,.7);
     }
-    .avatar-wrapper img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center top;
-      filter: grayscale(15%) contrast(1.05); transition: transform .5s;
-    }
+    .avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: grayscale(15%) contrast(1.05); transition: transform .5s; }
     .avatar-wrapper:hover img { transform: scale(1.06); }
     .verified-badge {
       position: absolute; bottom: 10px; right: 10px; width: 34px; height: 34px;
@@ -127,20 +116,11 @@
       display: grid; place-items: center; font-weight: 800; font-size: .9rem;
     }
 
-    /* شريط الأرقام الكبير */
-    .big-stats {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--border);
-    }
-    .big-stat {
-      padding: 2.2rem 1.2rem; border-inline-end: 1px solid var(--border);
-    }
+    /* الأرقام */
+    .big-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+    .big-stat { padding: 2.2rem 1.2rem; border-inline-end: 1px solid var(--border); }
     .big-stat:last-child { border-inline-end: none; }
-    .big-stat b {
-      display: block; font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1;
-      color: var(--accent); margin-bottom: .4rem;
-    }
+    .big-stat b { display: block; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1; color: var(--accent); margin-bottom: .4rem; }
     .big-stat span { color: var(--muted); font-size: .85rem; }
 
     /* الأقسام */
@@ -149,45 +129,30 @@
     .section h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 900; }
     .section-num { font-family: 'Space Grotesk', sans-serif; color: var(--accent); font-weight: 700; font-size: 1rem; }
 
-    /* الكفاءات */
     .competencies { display: flex; flex-wrap: wrap; gap: .6rem; }
-    .competencies span {
-      padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); font-size: .85rem; font-weight: 600;
-      transition: .2s;
-    }
+    .competencies span { padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); font-size: .85rem; font-weight: 600; transition: .2s; }
     .competencies span:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-    /* المهارات */
     .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
     .skill-header { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 700; margin-bottom: .4rem; }
     .progress { height: 6px; background: var(--border); border-radius: 6px; overflow: hidden; }
     .progress-bar { height: 100%; width: 0; background: var(--accent); transition: width 1.2s ease-out; }
 
-    /* الخبرات */
     .timeline { display: grid; gap: 2.5rem; }
-    .timeline-item {
-      display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem;
-      padding-bottom: 2.5rem; border-bottom: 1px solid var(--border);
-    }
+    .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 1.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid var(--border); }
     .timeline-item:last-child { border-bottom: none; }
     .date { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .9rem; }
     .timeline-content h3 { font-size: 1.25rem; margin-bottom: .25rem; }
     .company { color: var(--muted); font-size: .9rem; margin-bottom: .8rem; }
     .timeline-content ul { padding-inline-start: 1.2rem; color: var(--muted); display: grid; gap: .35rem; }
 
-    /* المشاريع */
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-    .card {
-      padding: 1.8rem; border: 1px solid var(--border); background: var(--card);
-      border-radius: 20px; transition: transform .25s, border-color .25s;
-    }
+    .card { padding: 1.8rem; border: 1px solid var(--border); background: var(--card); border-radius: 20px; transition: transform .25s, border-color .25s; }
     .card:hover { transform: translateY(-6px); border-color: var(--accent); }
     .card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
     .card h3 { font-size: 1.1rem; margin-bottom: .5rem; }
     .card p { color: var(--muted); font-size: .9rem; }
 
-    /* معرض الأعمال */
     .showcase { display: flex; gap: .6rem; height: 380px; }
     .panel {
       position: relative; flex: 1; min-width: 0; border: 1px solid var(--border);
@@ -205,28 +170,16 @@
     .panel:not(.on) .cap { writing-mode: vertical-rl; top: 0; display: flex; align-items: flex-end; justify-content: center; padding: 1rem .3rem; }
     .panel:not(.on) .cap small { display: none; }
 
-    /* آراء */
     .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
-    .testimonial {
-      padding: 1.8rem; border: 1px solid var(--border); background: var(--card);
-      border-radius: 20px; border-inline-start: 3px solid var(--accent);
-    }
+    .testimonial { padding: 1.8rem; border: 1px solid var(--border); background: var(--card); border-radius: 20px; border-inline-start: 3px solid var(--accent); }
     .testimonial p { color: var(--muted); font-style: italic; margin-bottom: 1rem; }
     .testimonial cite { color: var(--accent); font-weight: 700; font-size: .85rem; font-style: normal; }
 
-    /* الشهادات */
     .certs-summary { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-    .certs-summary span {
-      padding: .35rem .8rem; border-radius: 8px; background: rgba(255,59,48,.12);
-      color: var(--accent); font-size: .82rem; font-weight: 700;
-    }
+    .certs-summary span { padding: .35rem .8rem; border-radius: 8px; background: rgba(255,59,48,.12); color: var(--accent); font-size: .82rem; font-weight: 700; }
     .sub-heading { font-size: 1rem; color: var(--muted); margin-bottom: 1.2rem; }
     .cisco-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: .8rem; }
-    .badge-card {
-      display: flex; align-items: center; gap: .8rem; padding: .75rem 1rem;
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      text-decoration: none; color: var(--text); transition: .2s;
-    }
+    .badge-card { display: flex; align-items: center; gap: .8rem; padding: .75rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text); transition: .2s; }
     .badge-card:hover { border-color: var(--accent); transform: translateY(-3px); }
     .badge-img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: #fff; flex-shrink: 0; }
     .badge-top { font-size: .65rem; font-weight: 700; color: var(--accent); text-transform: uppercase; display: block; }
@@ -234,23 +187,17 @@
     #badges:not(.open) .badge-card:nth-child(n+7) { display: none; }
     #more { margin-top: 1.2rem; }
 
-    /* نموذج التواصل */
     #contact { border-bottom: none; }
     .form-group { margin-bottom: 1rem; }
     .form-group label { display: block; margin-bottom: .3rem; font-size: .88rem; color: var(--muted); }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--card); color: var(--text); font-family: inherit; font-size: .95rem;
-    }
+    .form-group input, .form-group textarea { width: 100%; padding: .8rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--text); font-family: inherit; font-size: .95rem; }
     .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
     #form-status { margin-top: 1rem; font-weight: 700; font-size: .9rem; }
 
-    /* التعليم */
     .edu-box { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; align-items: baseline; }
     .edu-box strong { font-size: 1.15rem; }
     .muted { color: var(--muted); font-size: .9rem; }
 
-    /* استجابة الموبايل */
     @media (max-width: 768px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; }
       .hero-bio { margin-inline: auto; }
@@ -276,14 +223,14 @@
 
   <div id="progress-container"><div id="progress-bar"></div></div>
 
-  <!-- ✅ الأزرار العائمة فوق -->
+  <!-- الأزرار العائمة فوق -->
   <div class="floating-controls">
-    <button id="theme-toggle" title="Dark / Light Mode">☀️</button>
-    <button id="lang-toggle" title="Switch Language">🌐 EN</button>
-    <button id="download-pdf" title="Download PDF">⬇️ PDF</button>
+    <button id="theme-toggle" title="Dark / Light Mode" type="button">☀️</button>
+    <button id="lang-toggle" title="Switch Language" type="button">🌐 AR</button>
+    <button id="download-pdf" title="Download PDF" type="button">⬇️ PDF</button>
   </div>
 
-  <!-- الشريط النصي المتحرك -->
+  <!-- الشريط المتحرك -->
   <div class="marquee-wrap" aria-hidden="true">
     <div class="marquee">
       <span>IT STRATEGY</span><span class="highlight">•</span>
@@ -302,13 +249,13 @@
     <div class="container hero-grid">
       <div>
         <span class="tag" data-i18n="tagline">IT LEADERSHIP • 10+ YEARS</span>
-        <h1 data-i18n="name">محمد طلعت محمد أحمد</h1>
+        <h1 data-i18n="name">Mohamed Talaat Mohamed Ahmed</h1>
         <p class="title" data-i18n="jobTitle">IT Manager | Head of Information Technology</p>
         <p class="hero-bio" data-i18n="summaryText">
-          قائد تقنية معلومات بخبرة +10 سنوات في توجيه استراتيجية التقنية والبنية التحتية والأمن السيبراني وعمليات IT عبر قطاعات النفط والغاز، والأغذية والمشروبات، والاتصالات. سجل مثبت في بناء حوكمة IT وإدارة المخاطر، وإدارة الميزانيات بنسبة التزام +85%، وقيادة فرق IT متعددة التخصصات.
+          IT leader with 10+ years of experience directing technology strategy, infrastructure, cybersecurity, and IT operations across oil & gas, food & beverages, and telecommunications. Proven record in building IT governance and risk frameworks, managing budgets with 85%+ adherence, and leading cross-functional IT teams.
         </p>
         <div class="contact-links">
-          <a href="mailto:mohamedtalaat89@icloud.com" class="btn btn-primary">📧 <span data-i18n="emailBtn">إيميل</span></a>
+          <a href="mailto:mohamedtalaat89@icloud.com" class="btn btn-primary">📧 <span data-i18n="emailBtn">Email</span></a>
           <a href="https://www.linkedin.com/in/mohamed-talaat-895a64b4/" target="_blank" class="btn">💼 LinkedIn</a>
           <a href="https://github.com/Mohamed-Talaat-Mohamed" target="_blank" class="btn">🐙 GitHub</a>
         </div>
@@ -322,22 +269,21 @@
     </div>
   </header>
 
-  <!-- الأرقام الضخمة -->
+  <!-- الأرقام -->
   <div class="big-stats">
     <div class="container" style="display:contents;">
-      <div class="big-stat"><b dir="ltr">10+</b><span data-i18n="stYears">سنوات خبرة</span></div>
-      <div class="big-stat"><b dir="ltr">99.9%</b><span data-i18n="stUptime">توفر الشبكة</span></div>
-      <div class="big-stat"><b dir="ltr">85%+</b><span data-i18n="stBudget">التزام بالميزانية</span></div>
-      <div class="big-stat"><b dir="ltr">17</b><span data-i18n="stBadges">شارة من Cisco</span></div>
+      <div class="big-stat"><b dir="ltr">10+</b><span data-i18n="stYears">Years of experience</span></div>
+      <div class="big-stat"><b dir="ltr">99.9%</b><span data-i18n="stUptime">Network uptime</span></div>
+      <div class="big-stat"><b dir="ltr">85%+</b><span data-i18n="stBudget">Budget adherence</span></div>
+      <div class="big-stat"><b dir="ltr">17</b><span data-i18n="stBadges">Cisco badges</span></div>
     </div>
   </div>
 
   <div class="container">
 
-    <!-- الكفاءات -->
     <section class="section">
       <div class="section-head">
-        <h2 data-i18n="compTitle">الكفاءات الأساسية</h2>
+        <h2 data-i18n="compTitle">Core Competencies</h2>
         <span class="section-num">01</span>
       </div>
       <div class="competencies">
@@ -356,10 +302,9 @@
       </div>
     </section>
 
-    <!-- المهارات -->
     <section class="section">
       <div class="section-head">
-        <h2 data-i18n="skillsTitle">المهارات التقنية</h2>
+        <h2 data-i18n="skillsTitle">Technical Skills</h2>
         <span class="section-num">02</span>
       </div>
       <div class="skills">
@@ -390,35 +335,34 @@
       </div>
     </section>
 
-    <!-- الخبرات -->
     <section class="section" id="experience">
       <div class="section-head">
-        <h2 data-i18n="expTitle">الخبرات العملية</h2>
+        <h2 data-i18n="expTitle">Professional Experience</h2>
         <span class="section-num">03</span>
       </div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="date">01/2020 — <span data-i18n="present">الحاضر</span></div>
+          <div class="date">01/2020 — <span data-i18n="present">Present</span></div>
           <div class="timeline-content">
             <h3>Head of Information Technology — RZ Holding</h3>
-            <p class="company" data-i18n="rzDesc">النفط والغاز / الأغذية والمشروبات | مصر والسعودية</p>
+            <p class="company" data-i18n="rzDesc">Oil & Gas / Food & Beverages | Egypt & KSA</p>
             <ul>
-              <li data-i18n="rz1">إنشاء وتنفيذ استراتيجية IT المؤسسية وإطار الحوكمة وبرنامج إدارة المخاطر.</li>
-              <li data-i18n="rz2">قيادة مبادرات الأمن السيبراني وتطوير السياسات وتقييم المخاطر وإدارة الثغرات.</li>
-              <li data-i18n="rz3">تحسين الميزانية السنوية لـ IT بنسبة التزام ≥ 85%.</li>
-              <li data-i18n="rz4">إدارة الموردين والأصول والتفاوض على SLA وعقود التراخيص.</li>
+              <li data-i18n="rz1">Created and executed corporate IT strategy, governance framework, and risk management program.</li>
+              <li data-i18n="rz2">Directed cybersecurity initiatives across policy development, risk assessments, and vulnerability management.</li>
+              <li data-i18n="rz3">Optimized annual IT budget with ≥ 85% adherence.</li>
+              <li data-i18n="rz4">Administered vendor & asset management, SLA negotiation, and software licensing compliance.</li>
             </ul>
           </div>
         </div>
         <div class="timeline-item">
-          <div class="date">01/2015 — <span data-i18n="present">الحاضر</span></div>
+          <div class="date">01/2015 — <span data-i18n="present">Present</span></div>
           <div class="timeline-content">
             <h3>IT Manager — Network & Security — ESC</h3>
-            <p class="company" data-i18n="escDesc">الشركة المصرية السعودية | عن بُعد</p>
+            <p class="company" data-i18n="escDesc">Egyptian Saudi Company | Remote</p>
             <ul>
-              <li data-i18n="esc1">تصميم ونشر وصيانة بنية LAN/WAN بنسبة توفر 99.9%.</li>
-              <li data-i18n="esc2">تعزيز أمن الشبكة عبر الجدر النارية وVPN وأنظمة كشف التسلل.</li>
-              <li data-i18n="esc3">مراقبة الأداء وتحسينه وإدارة جميع أصول IT.</li>
+              <li data-i18n="esc1">Designed, deployed, and maintained LAN/WAN infrastructure with 99.9% uptime.</li>
+              <li data-i18n="esc2">Strengthened network security with firewalls, VPNs, and intrusion detection systems.</li>
+              <li data-i18n="esc3">Monitored, evaluated, and optimized system performance; managed all IT assets.</li>
             </ul>
           </div>
         </div>
@@ -426,89 +370,85 @@
           <div class="date">01/2012 — 01/2015</div>
           <div class="timeline-content">
             <h3>IT System Administrator — OPPO Egypt</h3>
-            <p class="company" data-i18n="oppoDesc">مصر والصين</p>
+            <p class="company" data-i18n="oppoDesc">Egypt & China</p>
             <ul>
-              <li data-i18n="oppo1">إعداد ودعم LAN/WAN وتكوين وصيانة أجهزة وبرمجيات الشبكة.</li>
-              <li data-i18n="oppo2">دعم التواجد العالمي لـ OPPO في الصين والمغرب والجزائر وتايلاند وماليزيا وسنغافورة والإمارات ومصر.</li>
+              <li data-i18n="oppo1">Configured and supported LANs/WANs and maintained network hardware & software.</li>
+              <li data-i18n="oppo2">Supported OPPO's global footprint across China, Morocco, Algeria, Thailand, Malaysia, Singapore, UAE, and Egypt.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- المشاريع -->
     <section class="section" id="projects">
       <div class="section-head">
-        <h2 data-i18n="projectsTitle">المشاريع البارزة</h2>
+        <h2 data-i18n="projectsTitle">Key Projects</h2>
         <span class="section-num">04</span>
       </div>
       <div class="cards-grid">
         <div class="card">
           <div class="card-icon">🔐</div>
-          <h3 data-i18n="proj1Title">حوكمة IT وإدارة المخاطر</h3>
-          <p data-i18n="proj1Desc">بناء إطار حوكمة كامل وبرنامج مخاطر من الصفر في RZ Holding وربط الإنفاق بالنتائج.</p>
+          <h3 data-i18n="proj1Title">IT Governance & Risk Framework</h3>
+          <p data-i18n="proj1Desc">Built corporate IT governance and risk program from the ground up at RZ Holding.</p>
         </div>
         <div class="card">
           <div class="card-icon">🌐</div>
-          <h3 data-i18n="proj2Title">بنية شبكة بتوفر 99.9%</h3>
-          <p data-i18n="proj2Desc">تصميم LAN/WAN مع جدر نارية وVPN وكشف تسلل لشركة ESC.</p>
+          <h3 data-i18n="proj2Title">99.9% Uptime Network</h3>
+          <p data-i18n="proj2Desc">Designed LAN/WAN with firewalls, VPNs, and IDS for ESC.</p>
         </div>
         <div class="card">
           <div class="card-icon">🏦</div>
-          <h3 data-i18n="proj3Title">نظام D.B.S البنكي الآمن</h3>
-          <p data-i18n="proj3Desc">مشروع تخرج بقاعدة بيانات بنكية آمنة بالكامل — تقدير ممتاز.</p>
+          <h3 data-i18n="proj3Title">D.B.S Secure Banking DB</h3>
+          <p data-i18n="proj3Desc">Graduation project — fully secured banking database system. Grade: Excellent.</p>
         </div>
       </div>
     </section>
 
-    <!-- معرض الصور -->
     <section class="section">
       <div class="section-head">
-        <h2 data-i18n="galleryTitle">معرض الأعمال والبنية التحتية</h2>
+        <h2 data-i18n="galleryTitle">Infrastructure & Works Showcase</h2>
         <span class="section-num">05</span>
       </div>
       <div class="showcase">
         <button type="button" class="panel on" aria-pressed="true">
           <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&auto=format&fit=crop&q=85" alt="Data Center" loading="lazy">
-          <span class="cap"><strong data-i18n="g0t">مركز البيانات</strong><small data-i18n="g0d">الخوادم والبنية التحتية</small></span>
+          <span class="cap"><strong data-i18n="g0t">Data Center</strong><small data-i18n="g0d">Servers and core infrastructure</small></span>
         </button>
         <button type="button" class="panel" aria-pressed="false">
           <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1600&auto=format&fit=crop&q=85" alt="Network" loading="lazy">
-          <span class="cap"><strong data-i18n="g1t">شبكات المؤسسات</strong><small data-i18n="g1d">تصميم LAN/WAN بتوفر 99.9%</small></span>
+          <span class="cap"><strong data-i18n="g1t">Enterprise Networks</strong><small data-i18n="g1d">LAN/WAN design with 99.9% uptime</small></span>
         </button>
         <button type="button" class="panel" aria-pressed="false">
           <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1600&auto=format&fit=crop&q=85" alt="Security" loading="lazy">
-          <span class="cap"><strong data-i18n="g2t">الأمن السيبراني</strong><small data-i18n="g2d">جدر نارية وVPN وكشف التسلل</small></span>
+          <span class="cap"><strong data-i18n="g2t">Cybersecurity</strong><small data-i18n="g2d">Firewalls, VPN and intrusion detection</small></span>
         </button>
         <button type="button" class="panel" aria-pressed="false">
           <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=85" alt="Cloud" loading="lazy">
-          <span class="cap"><strong data-i18n="g3t">السحابة والتحول الرقمي</strong><small data-i18n="g3d">حلول سحابية وترحيل الأنظمة</small></span>
+          <span class="cap"><strong data-i18n="g3t">Cloud & Transformation</strong><small data-i18n="g3d">Cloud solutions and migration</small></span>
         </button>
       </div>
     </section>
 
-    <!-- آراء -->
     <section class="section">
       <div class="section-head">
-        <h2 data-i18n="testimonialsTitle">آراء وتوصيات</h2>
+        <h2 data-i18n="testimonialsTitle">Testimonials</h2>
         <span class="section-num">06</span>
       </div>
       <div class="testimonials">
         <blockquote class="testimonial">
-          <p data-i18n="test1">"قاد محمد تحولاً كاملاً في البنية التحتية والأمن السيبراني، ورفع كفاءة التشغيل بشكل ملحوظ."</p>
+          <p data-i18n="test1">Mohamed led a full transformation in infrastructure and cybersecurity, significantly boosting operational efficiency.</p>
           <cite>— CTO, RZ Holding</cite>
         </blockquote>
         <blockquote class="testimonial">
-          <p data-i18n="test2">"دقة عالية في الالتزام بالميزانية وتنفيذ المشاريع في الوقت المحدد."</p>
+          <p data-i18n="test2">High accuracy in budget adherence and delivering projects on time.</p>
           <cite>— Operations Director, ESC</cite>
         </blockquote>
       </div>
     </section>
 
-    <!-- الشهادات -->
     <section class="section" id="certs">
       <div class="section-head">
-        <h2 data-i18n="certsTitle">الشهادات وروابط التوثيق</h2>
+        <h2 data-i18n="certsTitle">Certifications & Verification</h2>
         <span class="section-num">07</span>
       </div>
       <div class="certs-summary">
@@ -588,45 +528,43 @@
           <div class="badge-info"><span class="badge-top">Verified</span><div class="badge-title">Introduction to Packet Tracer</div></div>
         </a>
       </div>
-      <button class="btn" id="more" type="button" aria-expanded="false" data-i18n="more">عرض كل الشارات</button>
+      <button class="btn" id="more" type="button" aria-expanded="false" data-i18n="more">Show all badges</button>
     </section>
 
-    <!-- التعليم -->
     <section class="section">
       <div class="section-head">
-        <h2 data-i18n="eduTitle">التعليم</h2>
+        <h2 data-i18n="eduTitle">Education</h2>
         <span class="section-num">08</span>
       </div>
       <div class="edu-box">
         <div>
-          <strong data-i18n="eduDegree">بكالوريوس التجارة وإدارة الأعمال</strong>
-          <span class="muted"> — <span data-i18n="eduUni">جامعة حلوان، مصر</span></span>
+          <strong data-i18n="eduDegree">Bachelor in Commerce and Business Administration</strong>
+          <span class="muted"> — <span data-i18n="eduUni">Helwan University, Egypt</span></span>
         </div>
       </div>
-      <p class="muted" style="margin-top:.6rem;" data-i18n="eduProj">مشروع التخرج: D.B.S (Database System) — نظام قاعدة بيانات بنكية آمن. التقدير: ممتاز.</p>
+      <p class="muted" style="margin-top:.6rem;" data-i18n="eduProj">Project: D.B.S (Database System) — fully secured banking database system. Grade: Excellent.</p>
     </section>
 
-    <!-- التواصل -->
     <section class="section" id="contact">
       <div class="section-head">
-        <h2 data-i18n="contactTitle">تواصل معي</h2>
+        <h2 data-i18n="contactTitle">Contact Me</h2>
         <span class="section-num">09</span>
       </div>
       <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="max-width:620px;">
         <div class="form-group">
-          <label data-i18n="formName">الاسم</label>
+          <label data-i18n="formName">Name</label>
           <input type="text" name="name" required>
         </div>
         <div class="form-group">
-          <label data-i18n="formEmail">البريد الإلكتروني</label>
+          <label data-i18n="formEmail">Email</label>
           <input type="email" name="email" required>
         </div>
         <div class="form-group">
-          <label data-i18n="formMsg">الرسالة</label>
+          <label data-i18n="formMsg">Message</label>
           <textarea name="message" rows="5" required></textarea>
         </div>
         <input type="text" name="_gotcha" style="display:none">
-        <button type="submit" class="btn btn-primary" data-i18n="formSend">إرسال</button>
+        <button type="submit" class="btn btn-primary" data-i18n="formSend">Send</button>
       </form>
       <p id="form-status"></p>
     </section>
@@ -635,64 +573,6 @@
 
   <script>
     const translations = {
-      ar: {
-        tagline: "قيادة تقنية • +10 سنوات",
-        name: "محمد طلعت محمد أحمد",
-        jobTitle: "IT Manager | Head of Information Technology",
-        emailBtn: "إيميل",
-        contactBtn: "تواصل معي",
-        summaryTitle: "نبذة مهنية",
-        summaryText: "قائد تقنية معلومات بخبرة +10 سنوات في توجيه استراتيجية التقنية والبنية التحتية والأمن السيبراني وعمليات IT عبر قطاعات النفط والغاز، والأغذية والمشروبات، والاتصالات. سجل مثبت في بناء حوكمة IT وإدارة المخاطر، وإدارة الميزانيات بنسبة التزام +85%، وقيادة فرق IT متعددة التخصصات.",
-        targetLabel: "الهدف الوظيفي:",
-        targetText: "IT Manager / Head of IT — قيادة عمليات تقنية موثوقة وآمنة ومتوافقة مع الأعمال.",
-        compTitle: "الكفاءات الأساسية",
-        skillsTitle: "المهارات التقنية",
-        expTitle: "الخبرات العملية",
-        present: "الحاضر",
-        rzDesc: "النفط والغاز / الأغذية والمشروبات | مصر والسعودية",
-        rz1: "إنشاء وتنفيذ استراتيجية IT المؤسسية وإطار الحوكمة وبرنامج إدارة المخاطر.",
-        rz2: "قيادة مبادرات الأمن السيبراني وتطوير السياسات وتقييم المخاطر وإدارة الثغرات.",
-        rz3: "تحسين الميزانية السنوية لـ IT بنسبة التزام ≥ 85%.",
-        rz4: "إدارة الموردين والأصول والتفاوض على SLA وعقود التراخيص.",
-        escDesc: "الشركة المصرية السعودية | عن بُعد",
-        esc1: "تصميم ونشر وصيانة بنية LAN/WAN بنسبة توفر 99.9%.",
-        esc2: "تعزيز أمن الشبكة عبر الجدر النارية وVPN وأنظمة كشف التسلل.",
-        esc3: "مراقبة الأداء وتحسينه وإدارة جميع أصول IT.",
-        oppoDesc: "مصر والصين",
-        oppo1: "إعداد ودعم LAN/WAN وتكوين وصيانة أجهزة وبرمجيات الشبكة.",
-        oppo2: "دعم التواجد العالمي لـ OPPO في الصين والمغرب والجزائر وتايلاند وماليزيا وسنغافورة والإمارات ومصر.",
-        projectsTitle: "المشاريع البارزة",
-        proj1Title: "حوكمة IT وإدارة المخاطر",
-        proj1Desc: "بناء إطار حوكمة كامل وبرنامج مخاطر من الصفر في RZ Holding وربط الإنفاق بالنتائج.",
-        proj2Title: "بنية شبكة بتوفر 99.9%",
-        proj2Desc: "تصميم LAN/WAN مع جدر نارية وVPN وكشف تسلل لشركة ESC.",
-        proj3Title: "نظام D.B.S البنكي الآمن",
-        proj3Desc: "مشروع تخرج بقاعدة بيانات بنكية آمنة بالكامل — تقدير ممتاز.",
-        galleryTitle: "معرض الأعمال والبنية التحتية",
-        testimonialsTitle: "آراء وتوصيات",
-        test1: "قاد محمد تحولاً كاملاً في البنية التحتية والأمن السيبراني، ورفع كفاءة التشغيل بشكل ملحوظ.",
-        test2: "دقة عالية في الالتزام بالميزانية وتنفيذ المشاريع في الوقت المحدد.",
-        certsTitle: "الشهادات وروابط التوثيق",
-        eduTitle: "التعليم",
-        eduDegree: "بكالوريوس التجارة وإدارة الأعمال",
-        eduUni: "جامعة حلوان، مصر",
-        eduProj: "مشروع التخرج: D.B.S (Database System) — نظام قاعدة بيانات بنكية آمن. التقدير: ممتاز.",
-        contactTitle: "تواصل معي",
-        formName: "الاسم",
-        formEmail: "البريد الإلكتروني",
-        formMsg: "الرسالة",
-        formSend: "إرسال",
-        stYears: "سنوات خبرة",
-        stUptime: "توفر الشبكة",
-        stBudget: "التزام بالميزانية",
-        stBadges: "شارة من Cisco",
-        more: "عرض كل الشارات",
-        less: "عرض أقل",
-        g0t: "مركز البيانات", g0d: "الخوادم والبنية التحتية",
-        g1t: "شبكات المؤسسات", g1d: "تصميم LAN/WAN بتوفر 99.9%",
-        g2t: "الأمن السيبراني", g2d: "جدر نارية وVPN وكشف التسلل",
-        g3t: "السحابة والتحول الرقمي", g3d: "حلول سحابية وترحيل الأنظمة"
-      },
       en: {
         tagline: "IT LEADERSHIP • 10+ YEARS",
         name: "Mohamed Talaat Mohamed Ahmed",
@@ -701,8 +581,6 @@
         contactBtn: "Contact Me",
         summaryTitle: "Professional Summary",
         summaryText: "IT leader with 10+ years of experience directing technology strategy, infrastructure, cybersecurity, and IT operations across oil & gas, food & beverages, and telecommunications. Proven record in building IT governance and risk frameworks, managing budgets with 85%+ adherence, and leading cross-functional IT teams.",
-        targetLabel: "Target Role:",
-        targetText: "IT Manager / Head of IT — driving reliable, secure, and business-aligned technology operations.",
         compTitle: "Core Competencies",
         skillsTitle: "Technical Skills",
         expTitle: "Professional Experience",
@@ -750,6 +628,62 @@
         g1t: "Enterprise Networks", g1d: "LAN/WAN design with 99.9% uptime",
         g2t: "Cybersecurity", g2d: "Firewalls, VPN and intrusion detection",
         g3t: "Cloud & Transformation", g3d: "Cloud solutions and migration"
+      },
+      ar: {
+        tagline: "قيادة تقنية • +10 سنوات",
+        name: "محمد طلعت محمد أحمد",
+        jobTitle: "IT Manager | Head of Information Technology",
+        emailBtn: "إيميل",
+        contactBtn: "تواصل معي",
+        summaryTitle: "نبذة مهنية",
+        summaryText: "قائد تقنية معلومات بخبرة +10 سنوات في توجيه استراتيجية التقنية والبنية التحتية والأمن السيبراني وعمليات IT عبر قطاعات النفط والغاز، والأغذية والمشروبات، والاتصالات. سجل مثبت في بناء حوكمة IT وإدارة المخاطر، وإدارة الميزانيات بنسبة التزام +85%، وقيادة فرق IT متعددة التخصصات.",
+        compTitle: "الكفاءات الأساسية",
+        skillsTitle: "المهارات التقنية",
+        expTitle: "الخبرات العملية",
+        present: "الحاضر",
+        rzDesc: "النفط والغاز / الأغذية والمشروبات | مصر والسعودية",
+        rz1: "إنشاء وتنفيذ استراتيجية IT المؤسسية وإطار الحوكمة وبرنامج إدارة المخاطر.",
+        rz2: "قيادة مبادرات الأمن السيبراني وتطوير السياسات وتقييم المخاطر وإدارة الثغرات.",
+        rz3: "تحسين الميزانية السنوية لـ IT بنسبة التزام ≥ 85%.",
+        rz4: "إدارة الموردين والأصول والتفاوض على SLA وعقود التراخيص.",
+        escDesc: "الشركة المصرية السعودية | عن بُعد",
+        esc1: "تصميم ونشر وصيانة بنية LAN/WAN بنسبة توفر 99.9%.",
+        esc2: "تعزيز أمن الشبكة عبر الجدر النارية وVPN وأنظمة كشف التسلل.",
+        esc3: "مراقبة الأداء وتحسينه وإدارة جميع أصول IT.",
+        oppoDesc: "مصر والصين",
+        oppo1: "إعداد ودعم LAN/WAN وتكوين وصيانة أجهزة وبرمجيات الشبكة.",
+        oppo2: "دعم التواجد العالمي لـ OPPO في الصين والمغرب والجزائر وتايلاند وماليزيا وسنغافورة والإمارات ومصر.",
+        projectsTitle: "المشاريع البارزة",
+        proj1Title: "حوكمة IT وإدارة المخاطر",
+        proj1Desc: "بناء إطار حوكمة كامل وبرنامج مخاطر من الصفر في RZ Holding وربط الإنفاق بالنتائج.",
+        proj2Title: "بنية شبكة بتوفر 99.9%",
+        proj2Desc: "تصميم LAN/WAN مع جدر نارية وVPN وكشف تسلل لشركة ESC.",
+        proj3Title: "نظام D.B.S البنكي الآمن",
+        proj3Desc: "مشروع تخرج بقاعدة بيانات بنكية آمنة بالكامل — تقدير ممتاز.",
+        galleryTitle: "معرض الأعمال والبنية التحتية",
+        testimonialsTitle: "آراء وتوصيات",
+        test1: "قاد محمد تحولاً كاملاً في البنية التحتية والأمن السيبراني، ورفع كفاءة التشغيل بشكل ملحوظ.",
+        test2: "دقة عالية في الالتزام بالميزانية وتنفيذ المشاريع في الوقت المحدد.",
+        certsTitle: "الشهادات وروابط التوثيق",
+        eduTitle: "التعليم",
+        eduDegree: "بكالوريوس التجارة وإدارة الأعمال",
+        eduUni: "جامعة حلوان، مصر",
+        eduProj: "مشروع التخرج: D.B.S (Database System) — نظام قاعدة بيانات بنكية آمن. التقدير: ممتاز.",
+        contactTitle: "تواصل معي",
+        formName: "الاسم",
+        formEmail: "البريد الإلكتروني",
+        formMsg: "الرسالة",
+        formSend: "إرسال",
+        stYears: "سنوات خبرة",
+        stUptime: "توفر الشبكة",
+        stBudget: "التزام بالميزانية",
+        stBadges: "شارة من Cisco",
+        more: "عرض كل الشارات",
+        less: "عرض أقل",
+        g0t: "مركز البيانات", g0d: "الخوادم والبنية التحتية",
+        g1t: "شبكات المؤسسات", g1d: "تصميم LAN/WAN بتوفر 99.9%",
+        g2t: "الأمن السيبراني", g2d: "جدر نارية وVPN وكشف التسلل",
+        g3t: "السحابة والتحول الرقمي", g3d: "حلول سحابية وترحيل الأنظمة"
       }
     };
 
@@ -758,47 +692,60 @@
     const root = document.documentElement;
 
     // Theme
+    const themeToggle = $('#theme-toggle');
     function setTheme(t) {
       root.dataset.theme = t;
-      $('#theme-toggle').textContent = t === 'dark' ? '☀️' : '🌙';
+      themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
       localStorage.setItem('theme', t);
     }
     setTheme(localStorage.getItem('theme') || 'dark');
-    $('#theme-toggle').onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
 
-    // Language
-    let lang = localStorage.getItem('lang') || 'ar';
+    // Language — English by default
+    const langToggle = $('#lang-toggle');
+    let lang = localStorage.getItem('lang') || 'en';
+
     function applyLang() {
       root.lang = lang;
       root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      $('#lang-toggle').textContent = lang === 'ar' ? '🌐 EN' : '🌐 AR';
-      $$('[data-i18n]').forEach(e => {
-        const key = e.dataset.i18n;
-        if (translations[lang][key]) e.textContent = translations[lang][key];
+      langToggle.textContent = lang === 'en' ? '🌐 AR' : '🌐 EN';
+      $$('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (translations[lang][key]) el.textContent = translations[lang][key];
       });
+      const moreBtn = $('#more');
+      if (moreBtn) {
+        const open = $('#badges').classList.contains('open');
+        moreBtn.textContent = translations[lang][open ? 'less' : 'more'];
+      }
       localStorage.setItem('lang', lang);
     }
+
     applyLang();
-    $('#lang-toggle').onclick = () => {
-      lang = lang === 'ar' ? 'en' : 'ar';
+
+    langToggle.addEventListener('click', () => {
+      lang = lang === 'en' ? 'ar' : 'en';
       applyLang();
-    };
+    });
 
     // Show more badges
-    $('#more').onclick = e => {
+    const moreBtn = $('#more');
+    moreBtn.addEventListener('click', () => {
       const open = $('#badges').classList.toggle('open');
-      e.target.dataset.i18n = open ? 'less' : 'more';
-      e.target.setAttribute('aria-expanded', open);
-      applyLang();
-    };
+      moreBtn.setAttribute('aria-expanded', open);
+      moreBtn.textContent = translations[lang][open ? 'less' : 'more'];
+    });
 
     // PDF
-    $('#download-pdf').onclick = () => print();
+    $('#download-pdf').addEventListener('click', () => window.print());
     addEventListener('beforeprint', () => $$('.progress-bar').forEach(b => b.style.width = b.dataset.width + '%'));
 
     // Progress bar
     addEventListener('scroll', () => {
-      $('#progress-bar').style.width = scrollY / (root.scrollHeight - innerHeight) * 100 + '%';
+      const h = root.scrollHeight - innerHeight;
+      if (h > 0) $('#progress-bar').style.width = (scrollY / h) * 100 + '%';
     }, { passive: true });
 
     // Reveal & animate bars
@@ -819,13 +766,15 @@
         q.classList.toggle('on', q === p);
         q.setAttribute('aria-pressed', q === p);
       });
-      p.onclick = p.onfocus = p.onpointerenter = pick;
+      p.addEventListener('click', pick);
+      p.addEventListener('focus', pick);
+      p.addEventListener('pointerenter', pick);
     });
 
     // Contact Form
     const form = $('#contact-form');
     const out = $('#form-status');
-    form.onsubmit = async e => {
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       let ok = false;
       try {
@@ -840,7 +789,7 @@
         : (lang === 'ar' ? '❌ لم يتم الإرسال. راسلني على mohamedtalaat89@icloud.com' : '❌ Not sent. Email me at mohamedtalaat89@icloud.com');
       out.style.color = ok ? '#22c55e' : '#ef4444';
       if (ok) form.reset();
-    };
+    });
 
     // Fallbacks للصور
     const art = (t, r) => 'data:image/svg+xml,' + encodeURIComponent(
